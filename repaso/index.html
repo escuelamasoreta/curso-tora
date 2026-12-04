@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Ponte al día: las 12 clases | Reuven Amado</title>
+  <meta property="og:title" content="Ponte al día: las 12 clases">
+  <meta property="og:description" content="Repasa el primer nivel por tiempo limitado y prepárate para Secretos del Cielo.">
+  <meta property="og:url" content="https://escuelamasoreta.github.io/curso-tora/repaso/">
+  <meta property="og:image" content="https://escuelamasoreta.github.io/curso-tora/secretos-del-cielo/vista-previa.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#081735">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="repaso.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../" class="nav__brand" aria-label="Escuela Masoreta, volver al inicio">
+        <img src="../assets/logo-escuela-masoreta.svg" alt="Escuela Masoreta" width="146" height="40">
+      </a>
+      <a href="../secretos-del-cielo/" class="btn btn--gold btn--sm">Segundo nivel</a>
+    </div>
+  </header>
+
+  <main class="review">
+    <div class="container">
+      <header class="review__header">
+        <h1 class="review__title">Ponte al día</h1>
+        <p class="review__lead">Las 12 clases del primer nivel con Reuven Amado.</p>
+        <p class="review__deadline" data-deadline role="status">Cargando las clases…</p>
+        <button type="button" class="btn btn--gold" data-retry hidden>Intentar otra vez</button>
+      </header>
+
+      <div class="review__body" data-open hidden>
+        <section class="player" aria-labelledby="player-title">
+          <div class="player__frame"><iframe data-player title="Clase" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          <h2 class="player__title" id="player-title" data-player-title></h2>
+        </section>
+        <ol class="lessons" data-lessons></ol>
+      </div>
+
+      <section class="next" data-next hidden>
+        <h2 class="next__title">Prepárate para Secretos del Cielo</h2>
+        <p>Cuando termines el repaso, inscríbete en el segundo nivel.</p>
+        <a href="../secretos-del-cielo/" class="btn btn--gold">Inscribirme al segundo nivel</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo" src="../assets/logo-escuela-masoreta.svg" alt="Escuela Masoreta" width="175" height="48" loading="lazy">
+      <p>© <span data-year>2026</span> Escuela Masoreta. Curso de Torá con Reuven Amado.</p>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+  <script src="repaso.js" defer></script>
+</body>
+</html>

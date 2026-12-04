@@ -3,8 +3,9 @@
   "use strict";
 
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbxKwRN5PkOLjHG6iSF0FsYCJZ924aGIadgZM4y5b7_IoyPv0GsDvMyOJti2TSpA2lk/exec";
-  const ATTEMPTS = 5;
-  const WAIT_MS = 8000;
+  const ATTEMPTS = 6;
+  const WAIT_MS = 15000;
+  const HEDGE_MS = 3000;
 
   const $ = (s) => document.querySelector(s);
   const deadline = $("[data-deadline]");
@@ -12,21 +13,42 @@
   const player = $("[data-player]");
   const list = $("[data-lessons]");
 
-  const ask = async () => {
-    for (let attempt = 1; ; attempt += 1) {
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), WAIT_MS);
-      try {
-        const result = await (await fetch(ENDPOINT, { signal: abort.signal, cache: "no-store" })).json();
-        if (!result.ok) throw new Error(result.error);
-        return result;
-      } catch (err) {
-        if (attempt === ATTEMPTS) throw err;
-      } finally {
-        clearTimeout(timer);
-      }
+  const request = async () => {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), WAIT_MS);
+    try {
+      const result = await (await fetch(ENDPOINT, { signal: abort.signal, cache: "no-store" })).json();
+      if (!result.ok) throw new Error(result.error);
+      return result;
+    } finally {
+      clearTimeout(timer);
     }
   };
+
+  /* Apps Script a veces no contesta. Cada pocos segundos sale otra consulta y gana la primera que responde.
+     Solo lee datos, por eso es seguro repetirla. */
+  const ask = () => new Promise((resolve, reject) => {
+    let sent = 0;
+    let failed = 0;
+    let finished = false;
+    let next;
+    const launch = () => {
+      clearTimeout(next);
+      if (finished || sent === ATTEMPTS) return;
+      sent += 1;
+      next = setTimeout(launch, HEDGE_MS);
+      request().then((result) => {
+        finished = true;
+        clearTimeout(next);
+        resolve(result);
+      }, (err) => {
+        failed += 1;
+        if (failed === ATTEMPTS) reject(err);
+        else launch();
+      });
+    };
+    launch();
+  });
 
   const show = (lesson, button, number) => {
     list.querySelectorAll(".lesson").forEach((b) => b.removeAttribute("aria-current"));

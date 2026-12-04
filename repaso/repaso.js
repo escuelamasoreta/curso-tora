@@ -53,7 +53,7 @@
   const show = (lesson, button, number) => {
     list.querySelectorAll(".lesson").forEach((b) => b.removeAttribute("aria-current"));
     button.setAttribute("aria-current", "true");
-    player.src = `https://player.vimeo.com/video/${encodeURIComponent(lesson.id)}?h=${encodeURIComponent(lesson.h)}`;
+    player.src = `https://player.vimeo.com/video/${encodeURIComponent(lesson.id)}?h=${encodeURIComponent(lesson.h)}&title=0&byline=0&portrait=0&share=0&like=0&watchlater=0&vimeo_logo=0&pip=0`;
     player.title = lesson.titulo;
     $("[data-player-title]").textContent = `Clase ${number}. ${lesson.titulo}`;
   };

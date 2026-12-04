@@ -58,7 +58,26 @@
     $("[data-player-title]").textContent = `Clase ${number}. ${lesson.titulo}`;
   };
 
+  const countdown = $("[data-countdown]");
+  let ticker;
+  const two = (n) => String(n).padStart(2, "0");
+
+  /* Cuenta regresiva hasta la hora de cierre que manda Google */
+  const count = (end) => {
+    const left = Math.floor((end - Date.now()) / 1000);
+    if (left <= 0) return close();
+    const days = Math.floor(left / 86400);
+    $("[data-days]").textContent = String(days);
+    $("[data-days-label]").textContent = days === 1 ? "día" : "días";
+    $("[data-hours]").textContent = two(Math.floor(left / 3600) % 24);
+    $("[data-minutes]").textContent = two(Math.floor(left / 60) % 60);
+    $("[data-seconds]").textContent = two(left % 60);
+    countdown.hidden = false;
+  };
+
   const close = () => {
+    clearInterval(ticker);
+    countdown.hidden = true;
     player.removeAttribute("src");
     list.textContent = "";
     $("[data-open]").hidden = true;
@@ -92,7 +111,9 @@
     show(data.clases[0], list.querySelector(".lesson"), 1);
 
     /* Si la hora llega con la página abierta, se cierra */
-    const timer = setInterval(() => { if (Date.now() >= end.getTime()) { clearInterval(timer); close(); } }, 30000);
+    clearInterval(ticker);
+    ticker = setInterval(() => count(end.getTime()), 1000);
+    count(end.getTime());
   };
 
   const load = async () => {

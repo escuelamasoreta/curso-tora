@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="repaso.css">
+  <link rel="stylesheet" href="repaso.css?v=4">
 </head>
 <body>
   <header class="nav" id="nav">
@@ -34,7 +34,17 @@
         <h1 class="review__title">Ponte al día</h1>
         <p class="review__lead">Las 12 clases del primer nivel con Reuven Amado.</p>
         <p class="review__deadline" data-deadline role="status">Cargando las clases…</p>
+        <div class="countdown" data-countdown role="timer" hidden>
+          <p class="countdown__label">Te queda este tiempo para ver las clases</p>
+          <div class="countdown__grid">
+            <p><b data-days>0</b><span data-days-label>días</span></p>
+            <p><b data-hours>00</b><span>horas</span></p>
+            <p><b data-minutes>00</b><span>minutos</span></p>
+            <p><b data-seconds>00</b><span>segundos</span></p>
+          </div>
+        </div>
         <button type="button" class="btn btn--gold" data-retry hidden>Intentar otra vez</button>
+        <a class="review__jump" href="#reto">Prueba lo que aprendiste: acepta el reto</a>
       </header>
 
       <div class="review__body" data-open hidden>
@@ -44,6 +54,12 @@
         </section>
         <ol class="lessons" data-lessons></ol>
       </div>
+
+      <section class="quiz" id="reto" aria-labelledby="quiz-title">
+        <h2 class="quiz__title" id="quiz-title">El reto de las 12 clases</h2>
+        <div class="quiz__card" data-quiz></div>
+        <noscript><p>Activa JavaScript para jugar el reto.</p></noscript>
+      </section>
 
       <section class="next" data-next hidden>
         <h2 class="next__title">Prepárate para Secretos del Cielo</h2>
@@ -60,6 +76,7 @@
     </div>
   </footer>
   <script src="../script.js" defer></script>
-  <script src="repaso.js?v=3" defer></script>
+  <script src="repaso.js?v=4" defer></script>
+  <script src="reto.js?v=1" defer></script>
 </body>
 </html>

@@ -48,6 +48,30 @@
 
   let sending = false;
 
+  /* Apps Script a veces no contesta. Se reintenta; el receptor no duplica inscripciones. */
+  const ATTEMPTS = 5;
+  const WAIT_MS = 8000;
+
+  const send = async (body) => {
+    for (let attempt = 1; ; attempt += 1) {
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), WAIT_MS);
+      try {
+        /* URLSearchParams evita la consulta previa (CORS) que Apps Script no admite */
+        const response = await fetch(ENDPOINT, { method: "POST", body, signal: abort.signal });
+        const result = await response.json();
+        if (result.ok) return;
+        if (result.error === "datos" || attempt === ATTEMPTS) throw new Error(result.error);
+      } catch (err) {
+        if (err.message === "datos" || attempt === ATTEMPTS) throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+      button.textContent = "Seguimos enviando…";
+      await new Promise((resolve) => setTimeout(resolve, 600));
+    }
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
@@ -61,19 +85,13 @@
     sending = true;
     button.disabled = true;
     button.textContent = "Enviando…";
-    const abort = new AbortController();
-    const timer = setTimeout(() => abort.abort(), 30000);
 
     try {
-      /* URLSearchParams evita la consulta previa (CORS) que Apps Script no admite */
-      const response = await fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)), signal: abort.signal });
-      const result = await response.json();
-      if (!result.ok) throw new Error(result.error || "error");
+      await send(new URLSearchParams(new FormData(form)));
       showDone();
     } catch (err) {
       status.textContent = "No pudimos enviar tu inscripción. Revisa tu internet y toca el botón otra vez.";
     } finally {
-      clearTimeout(timer);
       sending = false;
       button.disabled = false;
       button.textContent = buttonText;

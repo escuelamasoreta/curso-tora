@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secretos del Cielo: inscripción al segundo nivel | Reuven Amado</title>
+  <meta name="description" content="Inscríbete en el segundo nivel del curso de Torá con Reuven Amado: Secretos del Cielo.">
+  <meta name="theme-color" content="#081735">
+
+  <meta property="og:title" content="Secretos del Cielo: segundo nivel">
+  <meta property="og:description" content="Inscríbete en el segundo nivel del curso de Torá con Reuven Amado.">
+  <meta property="og:url" content="https://escuelamasoreta.github.io/curso-tora/secretos-del-cielo/">
+  <meta property="og:image" content="https://escuelamasoreta.github.io/curso-tora/secretos-del-cielo/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="inscripcion.css">
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="../" class="nav__brand" aria-label="Escuela Masoreta, volver al inicio">
+        <img src="../assets/logo-escuela-masoreta.svg" alt="Escuela Masoreta" width="146" height="40">
+      </a>
+      <a href="../" class="level-back">Ver el primer nivel</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="level" data-step="form">
+      <div class="container level__grid">
+
+        <div class="level__intro">
+          <span class="badge">Segundo nivel</span>
+          <h1 class="level__title">Secretos del Cielo</h1>
+          <p class="level__lead">Ya terminaste el curso de conocimiento profundo. Ahora viene una revelación más grande, sobre temas más profundos y delicados, con <strong>Reuven Amado</strong>.</p>
+
+          <div class="pledge">
+            <p class="pledge__main">Este nivel no tiene precio. Para entrar, te comprometes a dar una ofrenda de gratitud. Tú decides la cantidad.</p>
+            <p>Tu ofrenda ayuda a personas con necesidad en Latinoamérica, Israel y otros países. También sostiene al equipo que te atiende.</p>
+          </div>
+
+          <figure class="arch">
+            <img src="../assets/foto-perfil-reuven.webp" alt="Maestro Reuven Amado" width="660" height="610">
+          </figure>
+        </div>
+
+        <form class="signup" id="inscripcion" novalidate>
+          <h2 class="signup__title">Inscríbete</h2>
+
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="nombre-error">
+            <p class="field__error" id="nombre-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp con código de país</label>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+57 300 123 4567" required aria-describedby="whatsapp-error">
+            <p class="field__error" id="whatsapp-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" maxlength="120" required aria-describedby="correo-error">
+            <p class="field__error" id="correo-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="pais">País</label>
+            <input id="pais" name="pais" type="text" autocomplete="country-name" maxlength="60" required aria-describedby="pais-error">
+            <p class="field__error" id="pais-error"></p>
+          </div>
+
+          <div class="field field--check">
+            <label class="check">
+              <input id="compromiso" name="compromiso" type="checkbox" value="si" required aria-describedby="compromiso-error">
+              <span>Me comprometo a dar mi ofrenda.</span>
+            </label>
+            <p class="field__error" id="compromiso-error"></p>
+          </div>
+
+          <div class="field field--check">
+            <label class="check">
+              <input id="datos" name="datos" type="checkbox" value="si" required aria-describedby="datos-error">
+              <span>Acepto que guarden mis datos para contactarme.</span>
+            </label>
+            <p class="field__error" id="datos-error"></p>
+          </div>
+
+          <!-- Trampa para robots: las personas no la ven -->
+          <div class="trap" aria-hidden="true">
+            <label for="sitio">No llenes este campo</label>
+            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="btn btn--gold signup__btn">Enviar mi inscripción</button>
+          <p class="signup__status" role="alert" data-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section offering done" data-step="done" hidden>
+      <div class="container container--narrow">
+        <header class="section__header">
+          <h2 class="section__title" tabindex="-1" data-done-title>Inscripción recibida</h2>
+          <p class="section__lead">Ahora entrega tu ofrenda de gratitud. Tú decides la cantidad. Elige una de estas formas.</p>
+        </header>
+
+        <!-- Ofrenda digital -->
+        <div class="offering__grid">
+          <article class="give-card">
+            <h3 class="give-card__title">
+              <span class="give-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7.1 21.3H3.6a.6.6 0 0 1-.6-.7L5.7 3.5c.1-.5.5-.8 1-.8h6.5c3.5 0 5.6 1.8 5 5-.6 3.6-3 5.4-6.4 5.4H9.5l-1.1 7.2a.7.7 0 0 1-.7.6Zm3.6-15.1-.9 5.6h1.6c1.9 0 3.2-.8 3.5-2.8.3-1.8-.8-2.8-2.6-2.8h-1.6Z"/></svg>
+              </span>
+              PayPal
+            </h3>
+            <p class="give-card__text">Ofrenda con tarjeta de crédito, débito o tu saldo de PayPal.</p>
+            <a href="https://www.paypal.com/paypalme/ReuvenAmado" target="_blank" rel="noopener" class="btn btn--gold give-card__btn" data-give="paypal">
+              Ofrendar con PayPal
+            </a>
+            <p class="give-card__fine">*Desde cualquier parte del mundo.</p>
+          </article>
+
+          <article class="give-card">
+            <h3 class="give-card__title">
+              <span class="give-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h14v3.2L10.2 17H19v3H5v-3.2L13.8 7H5z"/></svg>
+              </span>
+              Zelle
+            </h3>
+            <p class="give-card__text">Envía tu ofrenda desde la app de tu banco a este correo:</p>
+            <div class="copy-field">
+              <span class="copy-field__value">ReuvenAmado@yahoo.com</span>
+              <button type="button" class="copy-btn" data-copy="ReuvenAmado@yahoo.com" aria-label="Copiar correo de Zelle">
+                <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                <span class="copy-btn__label">Copiar correo</span>
+              </button>
+            </div>
+            <p class="give-card__fine give-card__fine--strong">*Solamente en bancos de Estados Unidos.</p>
+          </article>
+        </div>
+
+        <!-- Transferencia bancaria -->
+        <article class="bank-card">
+          <div class="bank-card__head">
+            <span class="badge">Depósito o transferencia</span>
+            <h3 class="give-card__title">Datos bancarios</h3>
+          </div>
+          <dl class="bank-card__list">
+            <div class="bank-card__row">
+              <dt>Beneficiario</dt>
+              <dd><span class="copy-field__value">Amado Advisor</span></dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Banco</dt>
+              <dd><span class="copy-field__value">Bank of America</span></dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Número de ruta (ABA)</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value copy-field__value--mono">121000358</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="121000358" aria-label="Copiar número de ruta">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Número de cuenta</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value copy-field__value--mono">325210657627</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="325210657627" aria-label="Copiar número de cuenta">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+            <div class="bank-card__row bank-card__row--wide">
+              <dt>Correo de confirmación</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value">ReuvenAmado@yahoo.com</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="ReuvenAmado@yahoo.com" aria-label="Copiar correo de confirmación">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+          <p class="give-card__fine">Después de tu depósito, envía el comprobante al correo de confirmación.</p>
+        </article>
+
+        <blockquote class="offering__verse">
+          <p>“Los tesoros de la maldad no aprovecharán, pero la justicia librará de la muerte.”</p>
+          <cite>Proverbios 10:2</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo" src="../assets/logo-escuela-masoreta.svg" alt="Escuela Masoreta" width="175" height="48" loading="lazy">
+      <p>© <span data-year>2026</span> Escuela Masoreta. Curso de Torá con Reuven Amado.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+  <script src="inscripcion.js" defer></script>
+</body>
+</html>

@@ -10,7 +10,6 @@
   const $ = (s) => document.querySelector(s);
   const deadline = $("[data-deadline]");
   const retry = $("[data-retry]");
-  const player = $("[data-player]");
   const list = $("[data-lessons]");
 
   const request = async () => {
@@ -53,8 +52,7 @@
   const show = (lesson, button, number) => {
     list.querySelectorAll(".lesson").forEach((b) => b.removeAttribute("aria-current"));
     button.setAttribute("aria-current", "true");
-    player.src = `https://player.vimeo.com/video/${encodeURIComponent(lesson.id)}?h=${encodeURIComponent(lesson.h)}&title=0&byline=0&portrait=0&share=0&like=0&watchlater=0&vimeo_logo=0&pip=0`;
-    player.title = lesson.titulo;
+    window.reproductor.load(lesson);
     $("[data-player-title]").textContent = `Clase ${number}. ${lesson.titulo}`;
   };
 
@@ -78,7 +76,7 @@
   const close = () => {
     clearInterval(ticker);
     countdown.hidden = true;
-    player.removeAttribute("src");
+    window.reproductor.destroy();
     list.textContent = "";
     $("[data-open]").hidden = true;
     deadline.textContent = "El repaso ya se cerró. Puedes inscribirte en el segundo nivel.";

@@ -1,5 +1,4 @@
 /* Segundo nivel: Secretos del Cielo. Usa los colores y fuentes de ../styles.css */
-.level-back { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-underline-offset: 4px; padding: 12px 0; }
 
 .level {
   padding: calc(var(--nav-h) + 40px) 0 80px;

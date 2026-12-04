@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="repaso.css?v=4">
+  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="repaso.css?v=5">
 </head>
 <body>
   <header class="nav" id="nav">
@@ -24,8 +24,15 @@
       <a href="../" class="nav__brand" aria-label="Escuela Masoreta, volver al inicio">
         <img src="../assets/logo-escuela-masoreta.svg" alt="Escuela Masoreta" width="146" height="40">
       </a>
-      <a href="../secretos-del-cielo/" class="btn btn--gold btn--sm">Segundo nivel</a>
     </div>
+    <nav class="sitebar" aria-label="Páginas del curso">
+      <div class="container sitebar__inner">
+        <a href="../">Primer nivel</a>
+        <a href="../repaso/" aria-current="page">Repaso</a>
+        <a href="../secretos-del-cielo/">Segundo nivel</a>
+        <a href="../#ofrendas">Ofrendas</a>
+      </div>
+    </nav>
   </header>
 
   <main class="review">
@@ -49,7 +56,39 @@
 
       <div class="review__body" data-open hidden>
         <section class="player" aria-labelledby="player-title">
-          <div class="player__frame"><iframe data-player title="Clase" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+          <div class="player__box" data-box>
+            <div class="player__frame" data-frame>
+              <button type="button" class="player__shield" data-shield aria-label="Reproducir el video">
+                <span class="player__big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              </button>
+            </div>
+            <div class="controls" data-controls>
+              <div class="controls__time">
+                <span data-now>0:00</span>
+                <input type="range" data-seek min="0" max="1000" step="1" value="0" aria-label="Avance del video">
+                <span data-total>0:00</span>
+              </div>
+              <div class="controls__row">
+                <button type="button" data-play aria-label="Reproducir">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button type="button" data-back aria-label="Atrasar 10 segundos">-10s</button>
+                <button type="button" data-forward aria-label="Adelantar 10 segundos">+10s</button>
+                <span class="controls__space"></span>
+                <button type="button" data-captions aria-label="Subtítulos" aria-pressed="false" hidden>CC</button>
+                <button type="button" data-speed aria-label="Cambiar velocidad">1x</button>
+                <button type="button" data-mute aria-label="Quitar el sonido">
+                  <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                  <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3L19 9.6l-1.1-1.1-2.4 2.4-2.4-2.4L12 9.6l2.4 2.4-2.4 2.4 1.1 1.1 2.4-2.4 2.4 2.4 1.1-1.1z"/></svg>
+                </button>
+                <button type="button" data-full aria-label="Pantalla completa">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="player__rescue" data-rescue hidden>¿No empieza el video? Toca aquí y usa sus botones</button>
           <h2 class="player__title" id="player-title" data-player-title></h2>
         </section>
         <ol class="lessons" data-lessons></ol>
@@ -76,7 +115,9 @@
     </div>
   </footer>
   <script src="../script.js" defer></script>
-  <script src="repaso.js?v=4" defer></script>
+  <script src="https://player.vimeo.com/api/player.js" defer></script>
+  <script src="video.js?v=1" defer></script>
+  <script src="repaso.js?v=5" defer></script>
   <script src="reto.js?v=1" defer></script>
 </body>
 </html>

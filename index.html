@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -456,6 +456,60 @@
             </div>
           </dl>
           <p class="give-card__fine">Después de tu depósito, envía el comprobante al correo de confirmación.</p>
+        </article>
+
+        <article class="bank-card reveal">
+          <div class="bank-card__head">
+            <span class="badge">Desde otro país</span>
+            <h3 class="give-card__title">Transferencia internacional</h3>
+          </div>
+          <p class="give-card__text">Haz el envío desde tu banco como transferencia internacional (también se llama “wire”):</p>
+          <ol class="give-card__text">
+            <li>Escribe el beneficiario, el número de cuenta, la dirección y el teléfono que están en “Datos bancarios”.</li>
+            <li>Elige el código SWIFT según la moneda que envías. El SWIFT es el código que identifica al banco en todo el mundo.</li>
+            <li>Envía el comprobante al correo de confirmación.</li>
+          </ol>
+          <dl class="bank-card__list">
+            <div class="bank-card__row">
+              <dt>Si envías dólares (SWIFT)</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value copy-field__value--mono">BOFAUS3N</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="BOFAUS3N" aria-label="Copiar código SWIFT para dólares">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Dirección del banco para dólares</dt>
+              <dd><span class="copy-field__value">Bank of America, N.A., 222 Broadway, New York, NY 10038</span></dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Si envías otra moneda (SWIFT)</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value copy-field__value--mono">BOFAUS6S</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="BOFAUS6S" aria-label="Copiar código SWIFT para otra moneda">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+            <div class="bank-card__row">
+              <dt>Dirección del banco para otra moneda</dt>
+              <dd><span class="copy-field__value">Bank of America, N.A., 555 California St., San Francisco, CA 94104</span></dd>
+            </div>
+            <div class="bank-card__row bank-card__row--wide">
+              <dt>Ruta para wire dentro de Estados Unidos</dt>
+              <dd class="copy-field">
+                <span class="copy-field__value copy-field__value--mono">026009593</span>
+                <button type="button" class="copy-btn copy-btn--icon" data-copy="026009593" aria-label="Copiar número de ruta para wire">
+                  <svg class="copy-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z"/></svg>
+                  <span class="copy-btn__label">Copiar</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+          <p class="give-card__fine">Tu banco y el banco que recibe pueden cobrar una comisión. Si no quieres hacer el trámite, usa PayPal.</p>
         </article>
 
         <blockquote class="offering__verse reveal">

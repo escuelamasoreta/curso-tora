@@ -1237,3 +1237,7 @@ p { margin: 0; }
   .reveal { transform: none; transition: opacity 300ms ease; }
   .card, .btn, .spots__fill { transition-property: opacity, background-color, box-shadow, border-color; }
 }
+
+/* Transferencia internacional */
+.bank-card + .bank-card { margin-top: 24px; }
+ol.give-card__text { margin: 8px 0 16px; padding-left: 20px; list-style: decimal; }
